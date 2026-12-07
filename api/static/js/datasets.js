@@ -27,6 +27,15 @@ function toggleFavorite(datasetName) {
   return idx === -1;
 }
 
+function trackLocalDownload(name, fileCount, sizeBytes) {
+  try {
+    let history = JSON.parse(localStorage.getItem("pelican-download-history") || "[]");
+    history.unshift({ name, fileCount, sizeBytes, time: Date.now() });
+    if (history.length > 50) history = history.slice(0, 50);
+    localStorage.setItem("pelican-download-history", JSON.stringify(history));
+  } catch (_) {}
+}
+
 function trackRecentlyViewed(dataset) {
   try {
     let recent = JSON.parse(localStorage.getItem("pelican-recently-viewed") || "[]");
@@ -197,6 +206,20 @@ async function fetchDatasets() {
     const popularMap = new Map();
     (rankingsData.all_time || []).forEach((d, i) => popularMap.set(d.dataset_name, i + 1));
     removeDatasetSkeletons();
+
+    // Populate category hero header
+    if (window.CATEGORY && categories.length) {
+      const cat = categories.find(c => c.url === window.CATEGORY);
+      if (cat) {
+        const heroName = document.getElementById("category-hero-name");
+        const heroDesc = document.getElementById("category-hero-description");
+        const heroCount = document.getElementById("category-hero-count");
+        if (heroName) heroName.textContent = cat.name;
+        if (heroDesc) heroDesc.textContent = cat.description || "";
+        const count = datasets.filter(d => (d.tags || []).includes(window.CATEGORY)).length;
+        if (heroCount) heroCount.textContent = `${count} dataset${count === 1 ? "" : "s"}`;
+      }
+    }
 
     let visibleCount = 0;
     const renderedDatasets = [];
@@ -1299,6 +1322,7 @@ function download_file(container, download_paths, sourceName) {
             size_bytes: totalSize,
           }),
         }).catch(() => {});
+        trackLocalDownload(sourceName || "", result.succeeded.length, totalSize);
       }
     });
     fileSelectorOverlay.appendChild(fileSelector);
@@ -1693,37 +1717,49 @@ function buildSizesPayload(download_paths) {
  */
 function showProgressToast(sourceName) {
   const toast = showToast(`Downloading "${sourceName}"…`, "success", 0);
-  // showToast's type param only has success/error — remove the success
-  // class it adds by default so the in-progress (amber) look below isn't
-  // beaten by .toast-success's higher-specificity fill-bar color; finish()
-  // adds .toast-success/.toast-error back once there's an actual outcome.
   toast.classList.remove("toast-success");
   toast.classList.add("toast-inprogress");
   const icon = toast.querySelector(".toast-icon");
-  icon.className = "fa fa-spinner fa-spin toast-icon";
+  icon.className = "toast-icon toast-icon-ring";
+  icon.innerHTML = "";
   const body = toast.querySelector(".toast-body");
   const messageEl = toast.querySelector(".toast-message");
 
   const progressWrap = document.createElement("div");
-  progressWrap.className = "toast-progress-wrap";
+  progressWrap.className = "toast-progress-wrap toast-progress-ring-layout";
+  const r = 18, stroke = 3.5, circumference = 2 * Math.PI * r;
   progressWrap.innerHTML = /* html */ `
-    <div class="toast-progress-track"><div class="toast-progress-fill"></div></div>
+    <svg class="toast-ring-svg" width="48" height="48" viewBox="0 0 48 48">
+      <circle class="toast-ring-track" cx="24" cy="24" r="${r}" fill="none" stroke-width="${stroke}" />
+      <circle class="toast-ring-fill" cx="24" cy="24" r="${r}" fill="none" stroke-width="${stroke}"
+        stroke-dasharray="${circumference}" stroke-dashoffset="${circumference}"
+        stroke-linecap="round" transform="rotate(-90 24 24)" />
+      <text class="toast-ring-text" x="24" y="24" text-anchor="middle" dominant-baseline="central">0%</text>
+    </svg>
     <span class="toast-progress-label"></span>
   `;
   body.appendChild(progressWrap);
-  const fill = progressWrap.querySelector(".toast-progress-fill");
+  const ringFill = progressWrap.querySelector(".toast-ring-fill");
+  const ringText = progressWrap.querySelector(".toast-ring-text");
   const label = progressWrap.querySelector(".toast-progress-label");
 
   function update(status) {
     const { percent, label: progressLabel } = computeDownloadProgress(status.files || []);
-    fill.style.width = `${percent}%`;
+    const offset = circumference - (percent / 100) * circumference;
+    ringFill.style.strokeDashoffset = offset;
+    ringText.textContent = `${Math.round(percent)}%`;
     label.textContent = progressLabel;
   }
 
   function finish(result) {
     const total = result.succeeded.length + result.failed.length;
-    fill.style.width = "100%";
+    ringFill.style.strokeDashoffset = 0;
+    ringText.textContent = "100%";
     toast.classList.remove("toast-inprogress");
+
+    // Replace ring with final icon
+    icon.className = "toast-icon";
+    icon.innerHTML = "";
 
     if (result.failed.length === 0) {
       toast.classList.add("toast-success");
@@ -1734,9 +1770,6 @@ function showProgressToast(sourceName) {
       toast.classList.remove("toast-success");
       toast.classList.add("toast-error");
       icon.className = "fa fa-exclamation-circle toast-icon";
-      // Real classified reason (2026-08-04) replaces the old hardcoded
-      // "Check permissions on the destination and try again." guess, which
-      // was shown even when the actual cause wasn't permissions at all.
       const reason = summarizeFailureReason(result.failed);
       messageEl.textContent = reason
         ? `"${sourceName}" failed — all ${result.failed.length} item${result.failed.length === 1 ? "" : "s"} failed: ${reason}`

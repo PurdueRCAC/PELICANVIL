@@ -1,0 +1,106 @@
+- generic [ref=f3e2]:
+  - navigation [ref=f3e3]:
+    - generic [ref=f3e4]:
+      - link [ref=f3e5] [cursor=pointer]:
+        - /url: /
+        - img "PELICANVIL logo" [ref=f3e6]
+      - list [ref=f3e7]:
+        - listitem [ref=f3e8]:
+          - link "Explore Datasets" [ref=f3e9] [cursor=pointer]:
+            - /url: /datasets
+        - listitem [ref=f3e10]:
+          - link "Quick Access" [ref=f3e11] [cursor=pointer]:
+            - /url: /quick-access
+        - listitem [ref=f3e12]:
+          - link "Downloads" [ref=f3e13] [cursor=pointer]:
+            - /url: /downloads
+        - listitem [ref=f3e14]:
+          - link "Docs" [ref=f3e15] [cursor=pointer]:
+            - /url: /documentation
+    - generic [ref=f3e16]:
+      - button "Toggle light/dark theme" [ref=f3e17] [cursor=pointer]
+      - img "Purdue logo" [ref=f3e22]
+  - navigation [ref=f3e23]:
+    - link "Home" [ref=f3e24] [cursor=pointer]:
+      - /url: /
+    - generic [ref=f3e25]: /
+    - link "Datasets" [ref=f3e26] [cursor=pointer]:
+      - /url: /datasets
+    - generic [ref=f3e27]: /
+    - generic [ref=f3e28]: earth-climate
+  - generic [ref=f3e30]:
+    - heading "Earth / Climate" [level=1] [ref=f3e31]
+    - paragraph [ref=f3e32]: Climate and atmospheric datasets for environmental research
+    - generic [ref=f3e33]: 2 datasets
+  - generic [ref=f3e34]:
+    - generic [ref=f3e35]:
+      - textbox "Filter datasets by name or description" [ref=f3e37]
+      - generic [ref=f3e38]:
+        - generic [ref=f3e39]:
+          - generic [ref=f3e40]: File type
+          - combobox "File type" [ref=f3e41] [cursor=pointer]:
+            - option "All types" [selected]
+            - option "HDF5"
+            - option "NetCDF"
+        - generic [ref=f3e42]:
+          - generic [ref=f3e43]: Category
+          - combobox "Category" [ref=f3e44] [cursor=pointer]:
+            - option "All categories" [selected]
+            - option "Earth / Climate"
+            - option "Physics"
+        - generic [ref=f3e45]:
+          - generic [ref=f3e46]: Streaming
+          - combobox "Streaming" [ref=f3e47] [cursor=pointer]:
+            - option "All datasets" [selected]
+            - option "Streamable only"
+            - option "Download only"
+    - text:  
+    - generic [ref=f3e48]:
+      - generic [ref=f3e49]:
+        - generic [ref=f3e50] [cursor=pointer]:
+          - generic [ref=f3e51]: Test Dataset 1
+          - generic [ref=f3e52]:
+            - generic [ref=f3e53]: 
+            - text: "#3"
+          - button "" [ref=f3e54]
+        - generic: A test climate dataset for local development
+        - generic [ref=f3e57]:
+          - generic "Predominant file type — manually set by whoever added this dataset; a small number of incidental files (e.g. an auto-generated index page) may not match" [ref=f3e58]:
+            - generic [ref=f3e59]: 
+            - text: HDF5
+          - generic [ref=f3e60]:
+            - generic [ref=f3e61]: 
+            - text: Streamable
+          - generic [ref=f3e62]:
+            - generic [ref=f3e63]: 
+            - text: Public
+          - generic "This dataset hasn't been indexed yet" [ref=f3e64]:
+            - generic [ref=f3e65]: 
+            - text: Size unavailable
+      - text:            
+    - generic [ref=f3e66]:
+      - generic [ref=f3e67]:
+        - generic [ref=f3e68] [cursor=pointer]:
+          - generic [ref=f3e69]: Test Dataset 3
+          - generic [ref=f3e70]:
+            - generic [ref=f3e71]: 
+            - text: Trending
+          - generic [ref=f3e72]:
+            - generic [ref=f3e73]: 
+            - text: "#1"
+          - button "" [ref=f3e74]
+        - generic: Physics simulation outputs
+        - generic [ref=f3e77]:
+          - generic "Predominant file type — manually set by whoever added this dataset; a small number of incidental files (e.g. an auto-generated index page) may not match" [ref=f3e78]:
+            - generic [ref=f3e79]: 
+            - text: NetCDF
+          - generic [ref=f3e80]:
+            - generic [ref=f3e81]: 
+            - text: Streamable
+          - generic [ref=f3e82]:
+            - generic [ref=f3e83]: 
+            - text: Public
+          - generic "This dataset hasn't been indexed yet" [ref=f3e84]:
+            - generic [ref=f3e85]: 
+            - text: Size unavailable
+      - text:            

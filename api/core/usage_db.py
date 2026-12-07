@@ -22,7 +22,6 @@ def init_usage_tables():
             dataset_name TEXT NOT NULL,
             dataset_path TEXT NOT NULL,
             category TEXT NOT NULL DEFAULT '',
-            user TEXT NOT NULL DEFAULT '',
             file_count INTEGER NOT NULL DEFAULT 1,
             size_bytes INTEGER NOT NULL DEFAULT 0,
             created_at TEXT NOT NULL
@@ -35,14 +34,14 @@ def init_usage_tables():
     con.close()
 
 
-def record_download(dataset_name: str, dataset_path: str, category: str, user: str, file_count: int, size_bytes: int):
+def record_download(dataset_name: str, dataset_path: str, category: str, file_count: int, size_bytes: int):
     now = datetime.now(timezone.utc).isoformat()
     with _write_lock:
         con = _get_conn()
         con.execute(
-            "INSERT INTO download_events (dataset_name, dataset_path, category, user, file_count, size_bytes, created_at)"
-            " VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (dataset_name, dataset_path, category, user, file_count, size_bytes, now),
+            "INSERT INTO download_events (dataset_name, dataset_path, category, file_count, size_bytes, created_at)"
+            " VALUES (?, ?, ?, ?, ?, ?)",
+            (dataset_name, dataset_path, category, file_count, size_bytes, now),
         )
         con.commit()
         con.close()

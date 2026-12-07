@@ -95,6 +95,36 @@
   flex-direction: column;
   gap: 4px;
 }
+.toast-progress-ring-layout {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.toast-ring-svg {
+  flex-shrink: 0;
+}
+.toast-ring-track {
+  stroke: var(--bg-raised);
+}
+.toast-ring-fill {
+  stroke: var(--warning);
+  transition: stroke-dashoffset 0.4s ease;
+}
+.toast-success .toast-ring-fill {
+  stroke: var(--success);
+}
+.toast-error .toast-ring-fill {
+  stroke: var(--error);
+}
+.toast-ring-text {
+  fill: var(--text-primary);
+  font-family: Poppins, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+}
+.toast-icon-ring {
+  display: none;
+}
 .toast-progress-track {
   width: 100%;
   height: 4px;

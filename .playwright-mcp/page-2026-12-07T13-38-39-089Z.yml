@@ -1,0 +1,199 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - link [ref=e4] [cursor=pointer]:
+        - /url: /
+        - img "PELICANVIL logo" [ref=e5]
+      - list [ref=e6]:
+        - listitem [ref=e7]:
+          - link "Explore Datasets" [ref=e8] [cursor=pointer]:
+            - /url: /datasets
+        - listitem [ref=e9]:
+          - link "Quick Access" [ref=e10] [cursor=pointer]:
+            - /url: /quick-access
+        - listitem [ref=e11]:
+          - link "Downloads" [ref=e12] [cursor=pointer]:
+            - /url: /downloads
+        - listitem [ref=e13]:
+          - link "Docs" [ref=e14] [cursor=pointer]:
+            - /url: /documentation
+    - generic [ref=e15]:
+      - button "Toggle light/dark theme" [ref=e16] [cursor=pointer]
+      - img "Purdue logo" [ref=e21]
+  - generic [ref=e22]:
+    - generic [ref=e23]: 
+    - paragraph [ref=e24]:
+      - text: As of December 07, 2026, there are
+      - strong [ref=e25]: "3"
+      - text: publicly available datasets across
+      - strong [ref=e26]: "3"
+      - text: categories.
+  - main [ref=e27]:
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - heading "Bring data to your workflows, not the other way around" [level=1] [ref=e30]
+        - paragraph [ref=e31]:
+          - generic [ref=e32]: 
+          - generic [ref=e33]: Discover datasets, grab a path or snippet, and get back to your analysis.
+      - generic [ref=e34]:
+        - link [ref=e35] [cursor=pointer]:
+          - /url: /datasets
+          - generic [ref=e37]:
+            - heading "Explore Datasets " [level=2] [ref=e38]:
+              - text: Explore Datasets
+              - generic [ref=e39]: 
+            - paragraph [ref=e40]: Don't have a Pelican endpoint yet? Browse a wide array of already-indexed datasets, complete with endpoints and usage examples.
+        - link [ref=e41] [cursor=pointer]:
+          - /url: /quick-access
+          - generic [ref=e43]:
+            - heading "Quick Access " [level=2] [ref=e44]:
+              - text: Quick Access
+              - generic [ref=e45]: 
+            - paragraph [ref=e46]: Already have an endpoint? Generate usage snippets and download datasets straight to your allocations.
+      - generic [ref=e47]:
+        - generic [ref=e48]:
+          - generic [ref=e49]: 
+          - generic [ref=e50]: System Status
+          - generic [ref=e51]: Last checked just now
+        - generic [ref=e52]:
+          - generic [ref=e53]:
+            - generic [ref=e55]: Core Service
+            - generic [ref=e56]: App and database healthy
+          - generic [ref=e57]:
+            - generic [ref=e59]: Federation Access
+            - generic [ref=e60]: OSDF federation reachable
+          - generic [ref=e61]:
+            - generic [ref=e63]: Downloads
+            - generic [ref=e64]: Dataset transfers working
+      - generic [ref=e65]:
+        - generic [ref=e66]:
+          - generic [ref=e67]: 
+          - generic [ref=e68]: Download Activity
+          - generic [ref=e69]: Last 30 days
+        - generic [ref=e70]:
+          - generic [ref=e71]:
+            - generic [ref=e72]: 0 B
+            - generic [ref=e73]: Downloaded
+          - generic [ref=e74]:
+            - generic [ref=e75]: "0"
+            - generic [ref=e76]: Files
+          - generic [ref=e77]:
+            - generic [ref=e78]: "0"
+            - generic [ref=e79]: Sessions
+          - generic [ref=e80]:
+            - generic [ref=e81]: 0 B
+            - generic [ref=e82]: All Time
+        - generic [ref=e83]:
+          - img [ref=e84]:
+            - 'generic "2026-11-10: 2.9 GB" [ref=e85]'
+            - 'generic "2026-11-13: 1.4 GB" [ref=e86]'
+            - 'generic "2026-11-14: 3.6 GB" [ref=e87]'
+            - 'generic "2026-11-15: 2.1 GB" [ref=e88]'
+            - 'generic "2026-11-16: 5.8 GB" [ref=e89]'
+            - 'generic "2026-11-17: 1.8 GB" [ref=e90]'
+            - 'generic "2026-11-18: 2.2 GB" [ref=e91]'
+            - 'generic "2026-11-20: 1.1 GB" [ref=e92]'
+            - 'generic "2026-11-21: 2.9 GB" [ref=e93]'
+            - 'generic "2026-11-22: 2.4 GB" [ref=e94]'
+            - 'generic "2026-11-23: 506 MB" [ref=e95]'
+            - 'generic "2026-11-26: 2.7 GB" [ref=e96]'
+            - 'generic "2026-11-27: 4.1 GB" [ref=e97]'
+            - 'generic "2026-11-30: 3.9 GB" [ref=e98]'
+            - 'generic "2026-12-02: 4.3 GB" [ref=e99]'
+            - 'generic "2026-12-03: 2.1 GB" [ref=e100]'
+            - 'generic "2026-12-06: 4.7 GB" [ref=e101]'
+            - 'generic "2026-12-07: 6.2 GB" [ref=e102]'
+          - generic [ref=e103]:
+            - generic [ref=e104]: 11-10
+            - generic [ref=e105]: 12-07
+        - generic [ref=e106]:
+          - generic [ref=e107]:
+            - generic [ref=e108]: physics
+            - generic [ref=e109]: 39 GB
+          - generic [ref=e110]:
+            - generic [ref=e111]: machine-learning
+            - generic [ref=e112]: 13 GB
+          - generic [ref=e113]:
+            - generic [ref=e114]: earth-climate
+            - generic [ref=e115]: 2.6 GB
+      - generic [ref=e116]:
+        - generic [ref=e117]:
+          - generic [ref=e118]: 
+          - generic [ref=e119]: Most Popular
+          - generic [ref=e120]: All time
+        - generic [ref=e121]:
+          - link "1 Test Dataset 3  Trending 14 downloads · 39 GB" [ref=e122] [cursor=pointer]:
+            - /url: /datasets/category/physics
+            - generic [ref=e123]: "1"
+            - generic [ref=e124]: Test Dataset 3
+            - generic [ref=e125]:
+              - generic [ref=e126]: 
+              - text: Trending
+            - generic [ref=e127]: 14 downloads · 39 GB
+          - link "2 Test Dataset 2  Trending 7 downloads · 13 GB" [ref=e128] [cursor=pointer]:
+            - /url: /datasets/category/machine-learning
+            - generic [ref=e129]: "2"
+            - generic [ref=e130]: Test Dataset 2
+            - generic [ref=e131]:
+              - generic [ref=e132]: 
+              - text: Trending
+            - generic [ref=e133]: 7 downloads · 13 GB
+          - link "3 Test Dataset 1 4 downloads · 2.6 GB" [ref=e134] [cursor=pointer]:
+            - /url: /datasets/category/earth-climate
+            - generic [ref=e135]: "3"
+            - generic [ref=e136]: Test Dataset 1
+            - generic [ref=e137]: 4 downloads · 2.6 GB
+      - generic [ref=e138]:
+        - generic [ref=e139]:
+          - generic [ref=e140]: 
+          - generic [ref=e141]: Recently Added
+        - generic [ref=e142]:
+          - link "Test Dataset 3 NetCDF" [ref=e143] [cursor=pointer]:
+            - /url: /datasets
+            - generic [ref=e144]: Test Dataset 3
+            - generic [ref=e145]: NetCDF
+          - link "Test Dataset 2 CSV" [ref=e146] [cursor=pointer]:
+            - /url: /datasets
+            - generic [ref=e147]: Test Dataset 2
+            - generic [ref=e148]: CSV
+          - link "Test Dataset 1 HDF5" [ref=e149] [cursor=pointer]:
+            - /url: /datasets
+            - generic [ref=e150]: Test Dataset 1
+            - generic [ref=e151]: HDF5
+    - complementary [ref=e152]:
+      - generic [ref=e153]:
+        - heading "Browse by category" [level=2] [ref=e154]
+        - paragraph [ref=e155]: A growing collection of indexed datasets across research domains.
+        - generic [ref=e156]:
+          - link "Earth / Climate " [ref=e157] [cursor=pointer]:
+            - /url: /datasets/category/earth-climate
+            - generic [ref=e158]: Earth / Climate
+            - generic [ref=e159]: 
+          - link "Machine Learning " [ref=e160] [cursor=pointer]:
+            - /url: /datasets/category/machine-learning
+            - generic [ref=e161]: Machine Learning
+            - generic [ref=e162]: 
+          - link "Physics " [ref=e163] [cursor=pointer]:
+            - /url: /datasets/category/physics
+            - generic [ref=e164]: Physics
+            - generic [ref=e165]: 
+          - link "Genomics " [ref=e166] [cursor=pointer]:
+            - /url: /datasets/category/genomics
+            - generic [ref=e167]: Genomics
+            - generic [ref=e168]: 
+  - contentinfo [ref=e169]:
+    - heading "Powered by Pelican" [level=2] [ref=e170]
+    - paragraph [ref=e171]:
+      - text: PELICANVIL is built on top of the
+      - link "Pelican Platform" [ref=e172] [cursor=pointer]:
+        - /url: https://pelicanplatform.org/
+      - text: ", the open-source data federation software behind the Open Science Data Federation."
+    - generic [ref=e173]:
+      - link "Pelican Platform" [ref=e174] [cursor=pointer]:
+        - /url: https://pelicanplatform.org/
+      - link "GitHub" [ref=e175] [cursor=pointer]:
+        - /url: https://github.com/PelicanPlatform
+      - link "Usage Docs" [ref=e176] [cursor=pointer]:
+        - /url: https://docs.pelicanplatform.org/about-pelican
+      - link "PelicanFS" [ref=e177] [cursor=pointer]:
+        - /url: https://github.com/PelicanPlatform/pelicanfs

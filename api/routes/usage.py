@@ -1,15 +1,12 @@
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 from api.core.usage_db import init_usage_tables, record_download, get_usage_summary, get_dataset_rankings
-import os
 import logging
 
 usageRouter = APIRouter(prefix="/api/usage")
 logger = logging.getLogger("pelican-ui.usage")
 
 init_usage_tables()
-
-USER = os.environ.get("USER", "")
 
 
 class DownloadEvent(BaseModel):
@@ -27,7 +24,6 @@ async def track_download(event: DownloadEvent):
             dataset_name=event.dataset_name,
             dataset_path=event.dataset_path,
             category=event.category,
-            user=USER,
             file_count=event.file_count,
             size_bytes=event.size_bytes,
         )

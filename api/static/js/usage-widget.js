@@ -6,6 +6,18 @@ function formatUsageBytes(bytes) {
   return `${val < 10 ? val.toFixed(1) : Math.round(val)} ${units[i]}`;
 }
 
+function animateCounter(el, endValue, formatter, duration = 1200) {
+  const start = performance.now();
+  function tick(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 3);
+    const current = Math.round(endValue * ease);
+    el.textContent = formatter(current);
+    if (t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
 function renderUsageChart(daily, container) {
   if (!daily.length) {
     container.innerHTML = '<span class="usage-chart-empty">No download data yet</span>';
@@ -67,19 +79,19 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     statsEl.innerHTML = `
       <div class="usage-stat">
-        <span class="usage-stat-value">${formatUsageBytes(data.total_bytes)}</span>
+        <span class="usage-stat-value" id="stat-downloaded">0 B</span>
         <span class="usage-stat-label">Downloaded</span>
       </div>
       <div class="usage-stat">
-        <span class="usage-stat-value">${data.total_files.toLocaleString()}</span>
+        <span class="usage-stat-value" id="stat-files">0</span>
         <span class="usage-stat-label">Files</span>
       </div>
       <div class="usage-stat">
-        <span class="usage-stat-value">${data.total_events.toLocaleString()}</span>
+        <span class="usage-stat-value" id="stat-sessions">0</span>
         <span class="usage-stat-label">Sessions</span>
       </div>
       <div class="usage-stat usage-stat-alltime">
-        <span class="usage-stat-value">${formatUsageBytes(data.all_time_bytes)}</span>
+        <span class="usage-stat-value" id="stat-alltime">0 B</span>
         <span class="usage-stat-label">All Time</span>
       </div>
     `;
@@ -88,6 +100,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderUsageCategories(data.by_category, catEl);
 
     widget.style.display = "";
+
+    animateCounter(document.getElementById("stat-downloaded"), data.total_bytes, formatUsageBytes);
+    animateCounter(document.getElementById("stat-files"), data.total_files, v => v.toLocaleString());
+    animateCounter(document.getElementById("stat-sessions"), data.total_events, v => v.toLocaleString());
+    animateCounter(document.getElementById("stat-alltime"), data.all_time_bytes, formatUsageBytes);
   } catch (_) {}
 
   // Popular datasets rankings

@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
     <script src="{{ROOT_URL}}/api/static/js/toast.js"></script>
-    <script src="{{ROOT_URL}}/api/static/js/datasets.js?v=4" defer></script>
+    <script src="{{ROOT_URL}}/api/static/js/datasets.js?v=5" defer></script>
     <script src="{{ROOT_URL}}/api/static/js/theme.js" defer></script>
     <script>window.CATEGORY = "{{CATEGORY}}"</script>
 
@@ -26,15 +26,15 @@
 
     <link rel="stylesheet" href="{{ROOT_URL}}/api/static/css/navbar.css?v=3">
     <link rel="stylesheet" href="{{ROOT_URL}}/api/static/css/toast.css">
-    <link rel="stylesheet" href="{{ROOT_URL}}/api/static/css/datasets.css?v=3">
+    <link rel="stylesheet" href="{{ROOT_URL}}/api/static/css/datasets.css?v=4">
     {% if BLIND_MODE %}
     <link rel="stylesheet" href="{{ROOT_URL}}/api/static/css/blind-mode.css">
     {% endif %}
 
   </head>
   <body>
-    <div class="page-wrapper">
     {% include "partials/navbar.html" %}
+    <div class="page-wrapper">
     <div class="download-file-selector-overlay">
     </div>
     <div class="token-auth-modal-overlay">
@@ -47,6 +47,14 @@
       <span class="breadcrumb-sep">/</span>
       <span class="breadcrumb-current">{{CATEGORY}}</span>
     </nav>
+    <div class="category-hero" id="category-hero">
+      <img class="category-hero-icon" src="{{ROOT_URL}}/categories/{{CATEGORY}}/icon" alt="" onerror="this.style.display='none'">
+      <div class="category-hero-info">
+        <h1 class="category-hero-name" id="category-hero-name">{{CATEGORY}}</h1>
+        <p class="category-hero-description" id="category-hero-description"></p>
+        <span class="category-hero-count" id="category-hero-count"></span>
+      </div>
+    </div>
     {% endif %}
     <div class="dataset-card-container">
       <div class="dataset-toolbar">

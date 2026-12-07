@@ -377,3 +377,115 @@ html, body {
 }
 /* #endregion */
 
+/* #region My Activity */
+.my-activity-section {
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
+    background-color: var(--bg-sunken);
+    border: 1px solid var(--border-default);
+    border-radius: 10px;
+}
+.my-activity-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+.my-activity-icon {
+    font-size: 1rem;
+    color: var(--accent-text);
+}
+.my-activity-label {
+    font-family: Poppins, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.my-activity-stats {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+.my-activity-stat {
+    flex: 1;
+    min-width: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 14px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: 8px;
+}
+.my-activity-stat-value {
+    font-family: Poppins, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+.my-activity-stat-label {
+    font-family: Poppins, sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.my-activity-recent-title {
+    display: block;
+    font-family: Poppins, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+.my-activity-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    transition: background-color 0.15s ease;
+}
+.my-activity-row:hover {
+    background-color: var(--bg-hover);
+}
+.my-activity-row-icon {
+    color: var(--accent-text);
+    font-size: 0.75rem;
+    flex-shrink: 0;
+}
+.my-activity-row-name {
+    font-family: Poppins, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+    flex: 1;
+}
+.my-activity-row-size {
+    font-family: Poppins, sans-serif;
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.my-activity-row-time {
+    font-family: Poppins, sans-serif;
+    font-size: 0.68rem;
+    color: var(--text-faint);
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 50px;
+    text-align: right;
+}
+/* #endregion */
+

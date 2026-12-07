@@ -126,10 +126,78 @@ function renderFavorites() {
     } catch {}
 }
 
+function formatActivityBytes(bytes) {
+    if (bytes === 0) return "0 B";
+    const units = ["B", "KB", "MB", "GB", "TB"];
+    const i = Math.floor(Math.log(bytes) / Math.log(1024));
+    const val = bytes / Math.pow(1024, i);
+    return `${val < 10 ? val.toFixed(1) : Math.round(val)} ${units[i]}`;
+}
+
+function timeAgo(ts) {
+    const diff = Date.now() - ts;
+    const mins = Math.floor(diff / 60000);
+    if (mins < 1) return "just now";
+    if (mins < 60) return `${mins}m ago`;
+    const hrs = Math.floor(mins / 60);
+    if (hrs < 24) return `${hrs}h ago`;
+    const days = Math.floor(hrs / 24);
+    return `${days}d ago`;
+}
+
+function renderMyActivity() {
+    try {
+        const history = JSON.parse(localStorage.getItem("pelican-download-history") || "[]");
+        if (!history.length) return;
+        const section = document.getElementById("my-activity");
+        const statsEl = document.getElementById("my-activity-stats");
+        const recentEl = document.getElementById("my-activity-recent");
+
+        const totalBytes = history.reduce((s, d) => s + (d.sizeBytes || 0), 0);
+        const totalFiles = history.reduce((s, d) => s + (d.fileCount || 0), 0);
+        const uniqueDatasets = new Set(history.map(d => d.name)).size;
+
+        statsEl.innerHTML = `
+            <div class="my-activity-stat">
+                <span class="my-activity-stat-value">${formatActivityBytes(totalBytes)}</span>
+                <span class="my-activity-stat-label">Total Downloaded</span>
+            </div>
+            <div class="my-activity-stat">
+                <span class="my-activity-stat-value">${totalFiles.toLocaleString()}</span>
+                <span class="my-activity-stat-label">Files</span>
+            </div>
+            <div class="my-activity-stat">
+                <span class="my-activity-stat-value">${history.length}</span>
+                <span class="my-activity-stat-label">Sessions</span>
+            </div>
+            <div class="my-activity-stat">
+                <span class="my-activity-stat-value">${uniqueDatasets}</span>
+                <span class="my-activity-stat-label">Datasets</span>
+            </div>
+        `;
+
+        const recent = history.slice(0, 5);
+        recentEl.innerHTML = `
+            <span class="my-activity-recent-title">Recent Downloads</span>
+            ${recent.map(d => `
+                <div class="my-activity-row">
+                    <i class="fa fa-download my-activity-row-icon"></i>
+                    <span class="my-activity-row-name">${d.name}</span>
+                    <span class="my-activity-row-size">${formatActivityBytes(d.sizeBytes || 0)}</span>
+                    <span class="my-activity-row-time">${timeAgo(d.time)}</span>
+                </div>
+            `).join("")}
+        `;
+
+        section.style.display = "";
+    } catch {}
+}
+
 function main(){
     document.addEventListener("DOMContentLoaded", (event) => {
         renderRecentlyViewed();
         renderFavorites();
+        renderMyActivity();
         fetchCategories();
         initCategorySearch();
     })
