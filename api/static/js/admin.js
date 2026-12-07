@@ -132,32 +132,8 @@ async function displayDataset(toggle){
             cardWrapper.appendChild(datasetCard)
         })
 
-        if (!_cache.indexStatuses) {
-            const allStatusResult = await fetchAllIndexStatuses()
-            if (allStatusResult.ok) _cache.indexStatuses = allStatusResult.data
-        }
         if (_cache.indexStatuses) {
-            const statusMap = _cache.indexStatuses
-            cardWrapper.querySelectorAll(".card:not(#add-card)").forEach(card => {
-                const did = parseInt(card.id)
-                const status = statusMap[did]
-                if (status) {
-                    renderIndexBadge(card, status)
-                    if (INDEX_POLLING_STATUSES.includes(status.status)) {
-                        card._indexPollHandle = setInterval(async () => {
-                            const polled = await fetchIndexStatus(did)
-                            if (!polled.ok) return
-                            renderIndexBadge(card, polled.data)
-                            if (!INDEX_POLLING_STATUSES.includes(polled.data.status)) {
-                                stopIndexPolling(card)
-                            }
-                        }, INDEX_STATUS_POLL_INTERVAL_MS)
-                        activeIndexPollHandles.push(card._indexPollHandle)
-                    }
-                } else {
-                    renderIndexBadge(card, { status: "never_indexed" })
-                }
-            })
+            _applyIndexStatusesFromCache(cardWrapper, _cache.indexStatuses)
         }
 
         const addDatasetCard = datasetWrapper.querySelector("#add-card")
@@ -946,6 +922,27 @@ async function fetchIndexStatus(datasetId){
 
 async function fetchAllIndexStatuses(){
     return adminRequest(`${window.ROOT_PATH}/admin/index-status/all`)
+}
+
+function _applyIndexStatusesFromCache(cardWrapper, statusMap) {
+    cardWrapper.querySelectorAll(".card:not(#add-card)").forEach(card => {
+        const did = parseInt(card.id)
+        const status = statusMap[did]
+        if (status) {
+            renderIndexBadge(card, status)
+            if (INDEX_POLLING_STATUSES.includes(status.status)) {
+                card._indexPollHandle = setInterval(async () => {
+                    const polled = await fetchIndexStatus(did)
+                    if (!polled.ok) return
+                    renderIndexBadge(card, polled.data)
+                    if (!INDEX_POLLING_STATUSES.includes(polled.data.status)) {
+                        stopIndexPolling(card)
+                    }
+                }, INDEX_STATUS_POLL_INTERVAL_MS)
+                activeIndexPollHandles.push(card._indexPollHandle)
+            }
+        }
+    })
 }
 
 async function triggerReindex(datasetId){
