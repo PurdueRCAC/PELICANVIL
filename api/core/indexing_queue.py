@@ -22,6 +22,8 @@ except ImportError:
 
 logger = logging.getLogger("pelican-ui.indexing_queue")
 
+_state_cache = {"data": None, "time": 0}
+
 # Anything under this is routine GPFS/lock jitter, not evidence of
 # contention — update_progress() takes the _with_state path once per folder
 # on a deep walk (hundreds of thousands of times on GOES-scale datasets), so
@@ -137,7 +139,12 @@ def _safe_parse(raw: str) -> dict:
         return _recover_from_corruption(raw)
 
 
+_STATE_CACHE_TTL = 5
+
 def _read_state() -> dict:
+    now = time.monotonic()
+    if _state_cache["data"] is not None and (now - _state_cache["time"]) < _STATE_CACHE_TTL:
+        return _state_cache["data"]
     path = Path(INDEXING_QUEUE_PATH)
     if not path.exists():
         return _empty_state()
@@ -145,11 +152,10 @@ def _read_state() -> dict:
     with open(path, "r", encoding="utf-8") as fh:
         raw = fh.read()
     _log_if_slow("Queue file read", time.monotonic() - read_start)
-    # No lock needed here any more: _atomic_write below guarantees any
-    # completed write is atomically visible as a whole (os.replace), so a
-    # plain read is never able to observe a partial/torn write the way the
-    # old in-place truncate()+write() allowed.
-    return _safe_parse(raw)
+    state = _safe_parse(raw)
+    _state_cache["data"] = state
+    _state_cache["time"] = now
+    return state
 
 
 def _atomic_write(path: Path, state: dict) -> None:
@@ -211,6 +217,8 @@ def _with_state(mutator):
             state = _read_state()
             new_state, result = mutator(state)
             _atomic_write(path, new_state)
+            _state_cache["data"] = new_state
+            _state_cache["time"] = time.monotonic()
             return result
         finally:
             if fcntl:
