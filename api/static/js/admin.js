@@ -4,6 +4,8 @@
 // would leak intervals still firing against now-detached card elements.
 let activeIndexPollHandles = []
 
+const _cache = { datasets: null, categories: null, users: null, indexStatuses: null }
+
 // Mirrors api/core/category_icons.py's MAX_ICON_BYTES — shown in the
 // upload field's label so the size limit isn't a surprise only discovered
 // after a failed upload. Kept as a literal (not fetched from the backend)
@@ -37,7 +39,8 @@ async function displayDataset(toggle){
         `
         const cardWrapper = datasetWrapper.querySelector(".card-wrapper")
         datasetWrapper.classList.add("show")
-        datasets =  await fetchDatasets()
+        if (!_cache.datasets) _cache.datasets = await fetchDatasets()
+        datasets = _cache.datasets
         datasets.forEach((dataset) => {
             const datasetCard = document.createElement("div")
             datasetCard.className = "card"
@@ -75,6 +78,7 @@ async function displayDataset(toggle){
             const cancelIndexBtn = datasetCard.querySelector("#cancel-index-btn")
             modifybtn.addEventListener("click", async () =>{
                 editDataset(dataset)
+                _cache.datasets = null; _cache.indexStatuses = null
                 displayDataset(true)
             })
             removeBtn.addEventListener("click", async ()=>{
@@ -84,6 +88,7 @@ async function displayDataset(toggle){
                     return
                 }
                 showToast(`"${dataset.name}" deleted.`, "success")
+                _cache.datasets = null; _cache.indexStatuses = null
                 displayDataset(true)
 
             })
@@ -127,9 +132,12 @@ async function displayDataset(toggle){
             cardWrapper.appendChild(datasetCard)
         })
 
-        const allStatusResult = await fetchAllIndexStatuses()
-        if (allStatusResult.ok) {
-            const statusMap = allStatusResult.data
+        if (!_cache.indexStatuses) {
+            const allStatusResult = await fetchAllIndexStatuses()
+            if (allStatusResult.ok) _cache.indexStatuses = allStatusResult.data
+        }
+        if (_cache.indexStatuses) {
+            const statusMap = _cache.indexStatuses
             cardWrapper.querySelectorAll(".card:not(#add-card)").forEach(card => {
                 const did = parseInt(card.id)
                 const status = statusMap[did]
@@ -180,7 +188,8 @@ async function displayCategory(toggle){
         `
         categoryWrapper.classList.add("show")
         const cardWrapper = categoryWrapper.querySelector(".card-wrapper")
-        categories =  await fetchCategories()
+        if (!_cache.categories) _cache.categories = await fetchCategories()
+        categories = _cache.categories
         categories.forEach((category) => {
             const categoryCard = document.createElement("div")
             categoryCard.className = "card"
@@ -206,6 +215,7 @@ async function displayCategory(toggle){
             const removeBtn = categoryCard.querySelector("#remove-btn")
             modifybtn.addEventListener("click", async () =>{
                 editCategory(category)
+                _cache.categories = null
                 displayCategory(true)
             })
             removeBtn.addEventListener("click", async ()=>{
@@ -215,6 +225,7 @@ async function displayCategory(toggle){
                     return
                 }
                 showToast(`"${category.name}" deleted.`, "success")
+                _cache.categories = null
                 displayCategory(true)
 
             })
@@ -252,7 +263,8 @@ async function displayAuthorizedUsers(toggle){
             </div>
             `
         const cardWrapper = authorizedUsersWrapper.querySelector(".card-wrapper")
-        const users = await fetchUsers()
+        if (!_cache.users) _cache.users = await fetchUsers()
+        const users = _cache.users
         users.forEach((user) => {
             const userCard = document.createElement("div")
             userCard.className = "card"
@@ -277,6 +289,7 @@ async function displayAuthorizedUsers(toggle){
                     return
                 }
                 showToast(`"${userCard.name}" removed.`, "success")
+                _cache.users = null
                 displayAuthorizedUsers(true)
 
             })
@@ -397,12 +410,14 @@ function editCategory(originalCategory){
             if (!iconResult.ok) {
                 showToast(`Category saved, but icon upload failed: ${iconResult.error}`, "error")
                 toggleOverlay(false)
+                _cache.categories = null
                 displayCategory(true)
                 return
             }
         }
         showToast(`Category "${category.name}" updated.`, "success")
         toggleOverlay(false)
+        _cache.categories = null
         displayCategory(true)
     })
 
@@ -502,6 +517,7 @@ function editDataset(originalDataset){
         }
         showToast(`Dataset "${dataset.name}" updated.`, "success")
         toggleOverlay(false)
+        _cache.datasets = null; _cache.indexStatuses = null
         displayDataset(true)
     })
     closeBtn.addEventListener("click", () =>{
@@ -586,6 +602,7 @@ function addDataset(){
         }
         showToast(`Dataset "${dataset.name}" added.`, "success")
         toggleOverlay(false)
+        _cache.datasets = null; _cache.indexStatuses = null
         displayDataset(true)
         displayCategory(false)
         displayAuthorizedUsers(false)
@@ -659,12 +676,14 @@ function addCategory(){
             if (!iconResult.ok) {
                 showToast(`Category added, but icon upload failed: ${iconResult.error}`, "error")
                 toggleOverlay(false)
+                _cache.categories = null
                 displayCategory(true)
                 return
             }
         }
         showToast(`Category "${category.name}" added.`, "success")
         toggleOverlay(false)
+        _cache.categories = null
         displayCategory(true)
 
     })
@@ -711,6 +730,7 @@ function addUser(){
         }
         showToast(`"${name}" added as an authorized user.`, "success")
         toggleOverlay(false)
+        _cache.users = null
         displayAuthorizedUsers(true)
     })
 
@@ -820,7 +840,8 @@ function toggleOverlay(toggle){
 }
 
 async function populateCategoryDropdown(){
-    const categories = await fetchCategories();
+    if (!_cache.categories) _cache.categories = await fetchCategories()
+    const categories = _cache.categories;
     const container = document.querySelector('#dataset-tags');
 
     container.innerHTML = '';
