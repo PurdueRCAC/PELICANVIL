@@ -111,6 +111,10 @@ async def admin_page(request: Request):
         raise HTTPException(status_code=403, detail="Not Authorized")
     return templates.TemplateResponse(request, "admin.html", {"ROOT_URL": request.scope.get('root_path', ''),  "USER": USER, "GIT_VERSION": app.state.git_version})
 
+@app.get('/me', response_class=HTMLResponse)
+async def dashboard_page(request: Request):
+    return templates.TemplateResponse(request, "dashboard.html", {"ROOT_URL": request.scope.get('root_path', ''), "USER": USER})
+
 @app.get('/downloads', response_class=HTMLResponse)
 async def downloads_page(request: Request):
     return templates.TemplateResponse(request, "downloads.html", {"ROOT_URL": request.scope.get('root_path', '')})

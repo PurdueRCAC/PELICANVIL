@@ -1,0 +1,165 @@
+- generic [active] [ref=f7e1]:
+  - navigation [ref=f7e2]:
+    - generic [ref=f7e3]:
+      - link [ref=f7e4] [cursor=pointer]:
+        - /url: /
+        - img "PELICANVIL logo" [ref=f7e5]
+      - list [ref=f7e6]:
+        - listitem [ref=f7e7]:
+          - link "Explore Datasets" [ref=f7e8] [cursor=pointer]:
+            - /url: /datasets
+        - listitem [ref=f7e9]:
+          - link "Quick Access" [ref=f7e10] [cursor=pointer]:
+            - /url: /quick-access
+        - listitem [ref=f7e11]:
+          - link "Downloads" [ref=f7e12] [cursor=pointer]:
+            - /url: /downloads
+        - listitem [ref=f7e13]:
+          - link "Docs" [ref=f7e14] [cursor=pointer]:
+            - /url: /documentation
+    - generic [ref=f7e15]:
+      - button "Toggle light/dark theme" [ref=f7e16] [cursor=pointer]
+      - link "My Dashboard" [ref=f7e19] [cursor=pointer]:
+        - /url: /me
+      - img "Purdue logo" [ref=f7e24]
+  - navigation [ref=f7e25]:
+    - link "Home" [ref=f7e26] [cursor=pointer]:
+      - /url: /
+    - generic [ref=f7e27]: /
+    - generic [ref=f7e28]: My Dashboard
+  - generic [ref=f7e29]:
+    - generic [ref=f7e35]:
+      - heading "My Dashboard" [level=1] [ref=f7e36]
+      - generic [ref=f7e37]: Your personal activity and preferences
+    - generic [ref=f7e38]:
+      - generic [ref=f7e39]:
+        - generic [ref=f7e40]: 
+        - generic [ref=f7e41]:
+          - generic [ref=f7e42]: 478 MB
+          - generic [ref=f7e43]: Total Downloaded
+      - generic [ref=f7e44]:
+        - generic [ref=f7e45]: 
+        - generic [ref=f7e46]:
+          - generic [ref=f7e47]: "3"
+          - generic [ref=f7e48]: Files
+      - generic [ref=f7e49]:
+        - generic [ref=f7e50]: 
+        - generic [ref=f7e51]:
+          - generic [ref=f7e52]: "0"
+          - generic [ref=f7e53]: Downloads
+      - generic [ref=f7e54]:
+        - generic [ref=f7e55]: 
+        - generic [ref=f7e56]:
+          - generic [ref=f7e57]: "0"
+          - generic [ref=f7e58]: Unique Datasets
+    - generic [ref=f7e59]:
+      - generic [ref=f7e60]:
+        - generic [ref=f7e61]:
+          - generic [ref=f7e62]: 
+          - generic [ref=f7e63]: Download Activity
+          - generic [ref=f7e64]: Last 30 days
+        - text: 
+      - generic [ref=f7e71]:
+        - generic [ref=f7e72]:
+          - generic [ref=f7e73]: 
+          - generic [ref=f7e74]: By Category
+        - generic [ref=f7e76]:
+          - generic [ref=f7e78]: Unknown
+          - generic [ref=f7e81]: 8.8 GB
+        - text: 
+      - generic [ref=f7e82]:
+        - generic [ref=f7e83]:
+          - generic [ref=f7e84]: 
+          - generic [ref=f7e85]: Most Downloaded
+        - generic [ref=f7e86]:
+          - generic [ref=f7e87]:
+            - generic [ref=f7e88]: "1"
+            - generic [ref=f7e89]: Test Dataset 1
+            - generic [ref=f7e90]: 2 downloads
+          - generic [ref=f7e91]:
+            - generic [ref=f7e92]: "2"
+            - generic [ref=f7e93]: Test Dataset 2
+            - generic [ref=f7e94]: 2 downloads
+          - generic [ref=f7e95]:
+            - generic [ref=f7e96]: "3"
+            - generic [ref=f7e97]: Test Dataset 3
+            - generic [ref=f7e98]: 1 download
+      - generic [ref=f7e99]:
+        - generic [ref=f7e100]:
+          - generic [ref=f7e101]: 
+          - generic [ref=f7e102]: Favorites
+          - generic [ref=f7e103]: "1"
+        - generic [ref=f7e105]:
+          - generic [ref=f7e106]: 
+          - generic [ref=f7e107]: Test Dataset 1
+          - button "" [ref=f7e108] [cursor=pointer]
+        - text: 
+      - generic [ref=f7e110]:
+        - generic [ref=f7e111]:
+          - generic [ref=f7e112]: 
+          - generic [ref=f7e113]: Recently Viewed
+        - link " Test Dataset 1 HDF5" [ref=f7e115] [cursor=pointer]:
+          - /url: /datasets/category/earth-climate
+          - generic [ref=f7e116]: 
+          - generic [ref=f7e117]: Test Dataset 1
+          - generic [ref=f7e118]: HDF5
+        - text: 
+      - generic [ref=f7e119]:
+        - generic [ref=f7e120]:
+          - generic [ref=f7e121]: 
+          - generic [ref=f7e122]: Download History
+          - generic [ref=f7e123]: "5"
+        - generic [ref=f7e124]:
+          - textbox "Search downloads..." [ref=f7e125]
+          - button " Export CSV" [ref=f7e126] [cursor=pointer]:
+            - generic [ref=f7e127]: 
+            - text: Export CSV
+        - generic [ref=f7e128]:
+          - generic [ref=f7e129]:
+            - generic [ref=f7e130]: 
+            - generic [ref=f7e131]: Test Dataset 1
+            - generic [ref=f7e132]: 15 files
+            - generic [ref=f7e133]: 2.3 GB
+            - generic [ref=f7e134]: 1h ago
+          - generic [ref=f7e135]:
+            - generic [ref=f7e136]: 
+            - generic [ref=f7e137]: Test Dataset 2
+            - generic [ref=f7e138]: 8 files
+            - generic [ref=f7e139]: 715 MB
+            - generic [ref=f7e140]: 1d ago
+          - generic [ref=f7e141]:
+            - generic [ref=f7e142]: 
+            - generic [ref=f7e143]: Test Dataset 3
+            - generic [ref=f7e144]: 22 files
+            - generic [ref=f7e145]: 3.8 GB
+            - generic [ref=f7e146]: 2d ago
+          - generic [ref=f7e147]:
+            - generic [ref=f7e148]: 
+            - generic [ref=f7e149]: Test Dataset 1
+            - generic [ref=f7e150]: 10 files
+            - generic [ref=f7e151]: 1.7 GB
+            - generic [ref=f7e152]: 3d ago
+          - generic [ref=f7e153]:
+            - generic [ref=f7e154]: 
+            - generic [ref=f7e155]: Test Dataset 2
+            - generic [ref=f7e156]: 5 files
+            - generic [ref=f7e157]: 334 MB
+            - generic [ref=f7e158]: 7d ago
+        - text: 
+    - generic [ref=f7e159]:
+      - generic [ref=f7e160]:
+        - generic [ref=f7e161]: 
+        - generic [ref=f7e162]: Manage Data
+      - generic [ref=f7e163]:
+        - button " Clear Download History" [ref=f7e164] [cursor=pointer]:
+          - generic [ref=f7e165]: 
+          - text: Clear Download History
+        - button " Clear Favorites" [ref=f7e166] [cursor=pointer]:
+          - generic [ref=f7e167]: 
+          - text: Clear Favorites
+        - button " Clear Recently Viewed" [ref=f7e168] [cursor=pointer]:
+          - generic [ref=f7e169]: 
+          - text: Clear Recently Viewed
+        - button " Clear All Data" [ref=f7e170] [cursor=pointer]:
+          - generic [ref=f7e171]: 
+          - text: Clear All Data

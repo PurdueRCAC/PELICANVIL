@@ -1,0 +1,188 @@
+<!doctype html>
+<html>
+  <head>
+    <script>(function(){try{if(localStorage.getItem("pelican-ui-theme")==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();</script>
+    <title>My Dashboard | PELICANVIL</title>
+    {% if BLIND_MODE %}
+    <link rel="icon" type="image/svg+xml" href="{{ROOT_URL}}/api/static/img/blind-mode-favicon.svg">
+    {% else %}
+    <link rel="icon" type="image/png" href="{{ROOT_URL}}/api/static/img/pelican-ui-logo.png">
+    {% endif %}
+    <script>window.ROOT_PATH = "{{ROOT_URL}}"</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="{{ROOT_URL}}/api/static/js/toast.js"></script>
+    <script src="{{ROOT_URL}}/api/static/js/dashboard.js?v=1" defer></script>
+    <script src="{{ROOT_URL}}/api/static/js/theme.js" defer></script>
+    <link rel="stylesheet" href="{{ROOT_URL}}/api/static/css/navbar.css?v=4">
+    <link rel="stylesheet" href="{{ROOT_URL}}/api/static/css/toast.css">
+    <link rel="stylesheet" href="{{ROOT_URL}}/api/static/css/dashboard.css?v=1">
+    {% if BLIND_MODE %}
+    <link rel="stylesheet" href="{{ROOT_URL}}/api/static/css/blind-mode.css">
+    {% endif %}
+  </head>
+  <body>
+    {% include "partials/navbar.html" %}
+    <nav class="page-breadcrumbs">
+      <a class="breadcrumb-link" href="{{ROOT_URL}}/">Home</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">My Dashboard</span>
+    </nav>
+    <div class="dash-page">
+      <div class="dash-header">
+        <div class="dash-avatar">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <div class="dash-header-info">
+          <h1 class="dash-title">My Dashboard</h1>
+          <span class="dash-subtitle">Your personal activity and preferences</span>
+        </div>
+      </div>
+
+      <!-- Stats overview -->
+      <section class="dash-stats" id="dash-stats">
+        <div class="dash-stat-card" id="stat-downloaded">
+          <i class="fa fa-cloud-download dash-stat-icon"></i>
+          <div class="dash-stat-body">
+            <span class="dash-stat-value">—</span>
+            <span class="dash-stat-label">Total Downloaded</span>
+          </div>
+        </div>
+        <div class="dash-stat-card" id="stat-files">
+          <i class="fa fa-file-o dash-stat-icon"></i>
+          <div class="dash-stat-body">
+            <span class="dash-stat-value">—</span>
+            <span class="dash-stat-label">Files</span>
+          </div>
+        </div>
+        <div class="dash-stat-card" id="stat-sessions">
+          <i class="fa fa-refresh dash-stat-icon"></i>
+          <div class="dash-stat-body">
+            <span class="dash-stat-value">—</span>
+            <span class="dash-stat-label">Downloads</span>
+          </div>
+        </div>
+        <div class="dash-stat-card" id="stat-datasets">
+          <i class="fa fa-database dash-stat-icon"></i>
+          <div class="dash-stat-body">
+            <span class="dash-stat-value">—</span>
+            <span class="dash-stat-label">Unique Datasets</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="dash-grid">
+        <!-- Download timeline chart -->
+        <section class="dash-panel dash-timeline-panel">
+          <div class="dash-panel-header">
+            <i class="fa fa-bar-chart dash-panel-icon"></i>
+            <span class="dash-panel-title">Download Activity</span>
+            <span class="dash-panel-subtitle">Last 30 days</span>
+          </div>
+          <div class="dash-timeline-chart" id="dash-timeline"></div>
+          <div class="dash-timeline-empty" id="dash-timeline-empty" style="display:none;">
+            <i class="fa fa-line-chart"></i>
+            <span>No download activity yet</span>
+          </div>
+        </section>
+
+        <!-- Category breakdown -->
+        <section class="dash-panel dash-breakdown-panel">
+          <div class="dash-panel-header">
+            <i class="fa fa-pie-chart dash-panel-icon"></i>
+            <span class="dash-panel-title">By Category</span>
+          </div>
+          <div class="dash-breakdown" id="dash-breakdown"></div>
+          <div class="dash-breakdown-empty" id="dash-breakdown-empty" style="display:none;">
+            <i class="fa fa-pie-chart"></i>
+            <span>No category data yet</span>
+          </div>
+        </section>
+
+        <!-- Most downloaded -->
+        <section class="dash-panel dash-top-panel">
+          <div class="dash-panel-header">
+            <i class="fa fa-trophy dash-panel-icon"></i>
+            <span class="dash-panel-title">Most Downloaded</span>
+          </div>
+          <div class="dash-top-list" id="dash-top-list"></div>
+        </section>
+
+        <!-- Favorites -->
+        <section class="dash-panel dash-favorites-panel">
+          <div class="dash-panel-header">
+            <i class="fa fa-star dash-panel-icon"></i>
+            <span class="dash-panel-title">Favorites</span>
+            <span class="dash-panel-count" id="fav-count"></span>
+          </div>
+          <div class="dash-favorites-list" id="dash-favorites"></div>
+          <div class="dash-empty-state" id="dash-favorites-empty" style="display:none;">
+            <i class="fa fa-star-o"></i>
+            <span>No favorites yet — star a dataset to add it here</span>
+          </div>
+        </section>
+
+        <!-- Recently viewed -->
+        <section class="dash-panel dash-recent-panel">
+          <div class="dash-panel-header">
+            <i class="fa fa-clock-o dash-panel-icon"></i>
+            <span class="dash-panel-title">Recently Viewed</span>
+          </div>
+          <div class="dash-recent-list" id="dash-recent"></div>
+          <div class="dash-empty-state" id="dash-recent-empty" style="display:none;">
+            <i class="fa fa-clock-o"></i>
+            <span>No recently viewed datasets</span>
+          </div>
+        </section>
+
+        <!-- Full download history -->
+        <section class="dash-panel dash-history-panel">
+          <div class="dash-panel-header">
+            <i class="fa fa-history dash-panel-icon"></i>
+            <span class="dash-panel-title">Download History</span>
+            <span class="dash-panel-count" id="history-count"></span>
+          </div>
+          <div class="dash-history-toolbar" id="dash-history-toolbar" style="display:none;">
+            <input type="text" class="dash-history-search" id="dash-history-search" placeholder="Search downloads...">
+            <button class="dash-export-btn" id="dash-export-btn" title="Export as CSV">
+              <i class="fa fa-download"></i> Export CSV
+            </button>
+          </div>
+          <div class="dash-history-list" id="dash-history"></div>
+          <div class="dash-empty-state" id="dash-history-empty" style="display:none;">
+            <i class="fa fa-history"></i>
+            <span>No download history yet</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Clear data -->
+      <section class="dash-danger-zone">
+        <div class="dash-panel-header">
+          <i class="fa fa-trash-o dash-panel-icon"></i>
+          <span class="dash-panel-title">Manage Data</span>
+        </div>
+        <div class="dash-danger-actions">
+          <button class="dash-clear-btn" id="clear-history-btn">
+            <i class="fa fa-eraser"></i> Clear Download History
+          </button>
+          <button class="dash-clear-btn" id="clear-favorites-btn">
+            <i class="fa fa-star-o"></i> Clear Favorites
+          </button>
+          <button class="dash-clear-btn" id="clear-recent-btn">
+            <i class="fa fa-clock-o"></i> Clear Recently Viewed
+          </button>
+          <button class="dash-clear-btn dash-clear-all-btn" id="clear-all-btn">
+            <i class="fa fa-warning"></i> Clear All Data
+          </button>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

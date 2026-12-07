@@ -30,7 +30,7 @@ function toggleFavorite(datasetName) {
 function trackLocalDownload(name, fileCount, sizeBytes) {
   try {
     let history = JSON.parse(localStorage.getItem("pelican-download-history") || "[]");
-    history.unshift({ name, fileCount, sizeBytes, time: Date.now() });
+    history.unshift({ name, fileCount, sizeBytes, category: window.CATEGORY || "", time: Date.now() });
     if (history.length > 50) history = history.slice(0, 50);
     localStorage.setItem("pelican-download-history", JSON.stringify(history));
   } catch (_) {}

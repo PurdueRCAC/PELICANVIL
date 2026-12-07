@@ -1,0 +1,259 @@
+- generic [active] [ref=f8e1]:
+  - navigation [ref=f8e2]:
+    - generic [ref=f8e3]:
+      - link [ref=f8e4] [cursor=pointer]:
+        - /url: /
+        - img "PELICANVIL logo" [ref=f8e5]
+      - list [ref=f8e6]:
+        - listitem [ref=f8e7]:
+          - link "Explore Datasets" [ref=f8e8] [cursor=pointer]:
+            - /url: /datasets
+        - listitem [ref=f8e9]:
+          - link "Quick Access" [ref=f8e10] [cursor=pointer]:
+            - /url: /quick-access
+        - listitem [ref=f8e11]:
+          - link "Downloads" [ref=f8e12] [cursor=pointer]:
+            - /url: /downloads
+        - listitem [ref=f8e13]:
+          - link "Docs" [ref=f8e14] [cursor=pointer]:
+            - /url: /documentation
+    - generic [ref=f8e15]:
+      - button "Toggle light/dark theme" [ref=f8e16] [cursor=pointer]
+      - link "My Dashboard" [ref=f8e19] [cursor=pointer]:
+        - /url: /me
+      - img "Purdue logo" [ref=f8e24]
+  - navigation [ref=f8e25]:
+    - link "Home" [ref=f8e26] [cursor=pointer]:
+      - /url: /
+    - generic [ref=f8e27]: /
+    - generic [ref=f8e28]: My Dashboard
+  - generic [ref=f8e29]:
+    - generic [ref=f8e35]:
+      - heading "My Dashboard" [level=1] [ref=f8e36]
+      - generic [ref=f8e37]: Your personal activity and preferences
+    - generic [ref=f8e38]:
+      - generic [ref=f8e39]:
+        - generic [ref=f8e40]: 
+        - generic [ref=f8e41]:
+          - generic [ref=f8e42]: 3.1 GB
+          - generic [ref=f8e43]: Total Downloaded
+      - generic [ref=f8e44]:
+        - generic [ref=f8e45]: 
+        - generic [ref=f8e46]:
+          - generic [ref=f8e47]: "17"
+          - generic [ref=f8e48]: Files
+      - generic [ref=f8e49]:
+        - generic [ref=f8e50]: 
+        - generic [ref=f8e51]:
+          - generic [ref=f8e52]: "1"
+          - generic [ref=f8e53]: Downloads
+      - generic [ref=f8e54]:
+        - generic [ref=f8e55]: 
+        - generic [ref=f8e56]:
+          - generic [ref=f8e57]: "0"
+          - generic [ref=f8e58]: Unique Datasets
+    - generic [ref=f8e59]:
+      - generic [ref=f8e60]:
+        - generic [ref=f8e61]:
+          - generic [ref=f8e62]: 
+          - generic [ref=f8e63]: Download Activity
+          - generic [ref=f8e64]: Last 30 days
+        - text: 
+      - generic [ref=f8e77]:
+        - generic [ref=f8e78]:
+          - generic [ref=f8e79]: 
+          - generic [ref=f8e80]: By Category
+        - generic [ref=f8e81]:
+          - generic [ref=f8e82]:
+            - generic [ref=f8e84]: earth-climate
+            - generic [ref=f8e87]: 23 GB
+          - generic [ref=f8e88]:
+            - generic [ref=f8e90]: machine-learning
+            - generic [ref=f8e93]: 7.2 GB
+          - generic [ref=f8e94]:
+            - generic [ref=f8e96]: physics
+            - generic [ref=f8e99]: 7.2 GB
+          - generic [ref=f8e100]:
+            - generic [ref=f8e102]: genomics
+            - generic [ref=f8e105]: 3.0 GB
+        - text: 
+      - generic [ref=f8e106]:
+        - generic [ref=f8e107]:
+          - generic [ref=f8e108]: 
+          - generic [ref=f8e109]: Most Downloaded
+        - generic [ref=f8e110]:
+          - generic [ref=f8e111]:
+            - generic [ref=f8e112]: "1"
+            - generic [ref=f8e113]: CMIP6 Climate Projections
+            - generic [ref=f8e114]: 3 downloads
+          - generic [ref=f8e115]:
+            - generic [ref=f8e116]: "2"
+            - generic [ref=f8e117]: ImageNet Subset
+            - generic [ref=f8e118]: 3 downloads
+          - generic [ref=f8e119]:
+            - generic [ref=f8e120]: "3"
+            - generic [ref=f8e121]: CMS Particle Data
+            - generic [ref=f8e122]: 2 downloads
+          - generic [ref=f8e123]:
+            - generic [ref=f8e124]: "4"
+            - generic [ref=f8e125]: NOAA Weather Archive
+            - generic [ref=f8e126]: 2 downloads
+          - generic [ref=f8e127]:
+            - generic [ref=f8e128]: "5"
+            - generic [ref=f8e129]: Human Genome Reference
+            - generic [ref=f8e130]: 1 download
+      - generic [ref=f8e131]:
+        - generic [ref=f8e132]:
+          - generic [ref=f8e133]: 
+          - generic [ref=f8e134]: Favorites
+          - generic [ref=f8e135]: "4"
+        - generic [ref=f8e136]:
+          - generic [ref=f8e137]:
+            - generic [ref=f8e138]: 
+            - generic [ref=f8e139]: CMIP6 Climate Projections
+            - button "" [ref=f8e140] [cursor=pointer]
+          - generic [ref=f8e142]:
+            - generic [ref=f8e143]: 
+            - generic [ref=f8e144]: ImageNet Subset
+            - button "" [ref=f8e145] [cursor=pointer]
+          - generic [ref=f8e147]:
+            - generic [ref=f8e148]: 
+            - generic [ref=f8e149]: CMS Particle Data
+            - button "" [ref=f8e150] [cursor=pointer]
+          - generic [ref=f8e152]:
+            - generic [ref=f8e153]: 
+            - generic [ref=f8e154]: Human Genome Reference
+            - button "" [ref=f8e155] [cursor=pointer]
+        - text: 
+      - generic [ref=f8e157]:
+        - generic [ref=f8e158]:
+          - generic [ref=f8e159]: 
+          - generic [ref=f8e160]: Recently Viewed
+        - generic [ref=f8e161]:
+          - link " CMIP6 Climate Projections NetCDF" [ref=f8e162] [cursor=pointer]:
+            - /url: /datasets/category/earth-climate
+            - generic [ref=f8e163]: 
+            - generic [ref=f8e164]: CMIP6 Climate Projections
+            - generic [ref=f8e165]: NetCDF
+          - link " ImageNet Subset HDF5" [ref=f8e166] [cursor=pointer]:
+            - /url: /datasets/category/machine-learning
+            - generic [ref=f8e167]: 
+            - generic [ref=f8e168]: ImageNet Subset
+            - generic [ref=f8e169]: HDF5
+          - link " CMS Particle Data ROOT" [ref=f8e170] [cursor=pointer]:
+            - /url: /datasets/category/physics
+            - generic [ref=f8e171]: 
+            - generic [ref=f8e172]: CMS Particle Data
+            - generic [ref=f8e173]: ROOT
+          - link " NOAA Weather Archive CSV" [ref=f8e174] [cursor=pointer]:
+            - /url: /datasets/category/earth-climate
+            - generic [ref=f8e175]: 
+            - generic [ref=f8e176]: NOAA Weather Archive
+            - generic [ref=f8e177]: CSV
+          - link " BERT Training Corpus TFRecord" [ref=f8e178] [cursor=pointer]:
+            - /url: /datasets/category/machine-learning
+            - generic [ref=f8e179]: 
+            - generic [ref=f8e180]: BERT Training Corpus
+            - generic [ref=f8e181]: TFRecord
+        - text: 
+      - generic [ref=f8e182]:
+        - generic [ref=f8e183]:
+          - generic [ref=f8e184]: 
+          - generic [ref=f8e185]: Download History
+          - generic [ref=f8e186]: "12"
+        - generic [ref=f8e187]:
+          - textbox "Search downloads..." [ref=f8e188]
+          - button " Export CSV" [ref=f8e189] [cursor=pointer]:
+            - generic [ref=f8e190]: 
+            - text: Export CSV
+        - generic [ref=f8e191]:
+          - generic [ref=f8e192]:
+            - generic [ref=f8e193]: 
+            - generic [ref=f8e194]: CMIP6 Climate Projections
+            - generic [ref=f8e195]: 42 files
+            - generic [ref=f8e196]: 7.9 GB
+            - generic [ref=f8e197]: 1h ago
+          - generic [ref=f8e198]:
+            - generic [ref=f8e199]: 
+            - generic [ref=f8e200]: ImageNet Subset
+            - generic [ref=f8e201]: 15 files
+            - generic [ref=f8e202]: 2.0 GB
+            - generic [ref=f8e203]: 2h ago
+          - generic [ref=f8e204]:
+            - generic [ref=f8e205]: 
+            - generic [ref=f8e206]: CMIP6 Climate Projections
+            - generic [ref=f8e207]: 38 files
+            - generic [ref=f8e208]: 7.3 GB
+            - generic [ref=f8e209]: 1d ago
+          - generic [ref=f8e210]:
+            - generic [ref=f8e211]: 
+            - generic [ref=f8e212]: CMS Particle Data
+            - generic [ref=f8e213]: 22 files
+            - generic [ref=f8e214]: 3.8 GB
+            - generic [ref=f8e215]: 2d ago
+          - generic [ref=f8e216]:
+            - generic [ref=f8e217]: 
+            - generic [ref=f8e218]: ImageNet Subset
+            - generic [ref=f8e219]: 10 files
+            - generic [ref=f8e220]: 1.4 GB
+            - generic [ref=f8e221]: 3d ago
+          - generic [ref=f8e222]:
+            - generic [ref=f8e223]: 
+            - generic [ref=f8e224]: NOAA Weather Archive
+            - generic [ref=f8e225]: 8 files
+            - generic [ref=f8e226]: 906 MB
+            - generic [ref=f8e227]: 4d ago
+          - generic [ref=f8e228]:
+            - generic [ref=f8e229]: 
+            - generic [ref=f8e230]: Human Genome Reference
+            - generic [ref=f8e231]: 5 files
+            - generic [ref=f8e232]: 3.0 GB
+            - generic [ref=f8e233]: 5d ago
+          - generic [ref=f8e234]:
+            - generic [ref=f8e235]: 
+            - generic [ref=f8e236]: CMS Particle Data
+            - generic [ref=f8e237]: 18 files
+            - generic [ref=f8e238]: 3.4 GB
+            - generic [ref=f8e239]: 7d ago
+          - generic [ref=f8e240]:
+            - generic [ref=f8e241]: 
+            - generic [ref=f8e242]: CMIP6 Climate Projections
+            - generic [ref=f8e243]: 30 files
+            - generic [ref=f8e244]: 5.8 GB
+            - generic [ref=f8e245]: 10d ago
+          - generic [ref=f8e246]:
+            - generic [ref=f8e247]: 
+            - generic [ref=f8e248]: BERT Training Corpus
+            - generic [ref=f8e249]: 12 files
+            - generic [ref=f8e250]: 1.7 GB
+            - generic [ref=f8e251]: 14d ago
+          - generic [ref=f8e252]:
+            - generic [ref=f8e253]: 
+            - generic [ref=f8e254]: NOAA Weather Archive
+            - generic [ref=f8e255]: 6 files
+            - generic [ref=f8e256]: 687 MB
+            - generic [ref=f8e257]: 20d ago
+          - generic [ref=f8e258]:
+            - generic [ref=f8e259]: 
+            - generic [ref=f8e260]: ImageNet Subset
+            - generic [ref=f8e261]: 15 files
+            - generic [ref=f8e262]: 2.0 GB
+            - generic [ref=f8e263]: 25d ago
+        - text: 
+    - generic [ref=f8e264]:
+      - generic [ref=f8e265]:
+        - generic [ref=f8e266]: 
+        - generic [ref=f8e267]: Manage Data
+      - generic [ref=f8e268]:
+        - button " Clear Download History" [ref=f8e269] [cursor=pointer]:
+          - generic [ref=f8e270]: 
+          - text: Clear Download History
+        - button " Clear Favorites" [ref=f8e271] [cursor=pointer]:
+          - generic [ref=f8e272]: 
+          - text: Clear Favorites
+        - button " Clear Recently Viewed" [ref=f8e273] [cursor=pointer]:
+          - generic [ref=f8e274]: 
+          - text: Clear Recently Viewed
+        - button " Clear All Data" [ref=f8e275] [cursor=pointer]:
+          - generic [ref=f8e276]: 
+          - text: Clear All Data

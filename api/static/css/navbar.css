@@ -288,6 +288,27 @@
 :root[data-theme="light"] .theme-toggle-icon-moon {
     display: block;
 }
+.navbar-user-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(28px, 16px + 1.25vw, 38px);
+    height: clamp(28px, 16px + 1.25vw, 38px);
+    border-radius: 50%;
+    color: var(--on-accent);
+    opacity: 0.8;
+    text-decoration: none;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+.navbar-user-btn:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.08);
+}
+.navbar-user-btn svg {
+    width: clamp(15px, 10px + 0.65vw, 19px);
+    height: clamp(15px, 10px + 0.65vw, 19px);
+}
 @media (max-width: 700px) {
     .home-navbar-right {
         flex: 0 0 auto;
