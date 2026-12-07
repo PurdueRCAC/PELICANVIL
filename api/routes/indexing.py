@@ -4,7 +4,7 @@ import sqlite3
 
 from api.auth import is_authorized
 from api.core.config import DB_PATH
-from api.core.indexing_queue import enqueue_indexing_request, get_queue_status, request_cancel
+from api.core.indexing_queue import enqueue_indexing_request, get_queue_status, get_all_queue_statuses, request_cancel
 
 indexingRouter = APIRouter()
 USER = os.environ.get("USER", "")
@@ -39,6 +39,20 @@ async def datasetIndexStatus(dataset_id: int):
     if not is_authorized(USER):
         raise HTTPException(status_code=403, detail="Not Authorized")
     return get_queue_status(dataset_id)
+
+
+@indexingRouter.get("/admin/index-status/all")
+async def allIndexStatuses():
+    if not is_authorized(USER):
+        raise HTTPException(status_code=403, detail="Not Authorized")
+    con = sqlite3.connect(DB_PATH)
+    try:
+        cur = con.cursor()
+        cur.execute("SELECT id FROM datasets")
+        ids = [row[0] for row in cur.fetchall()]
+    finally:
+        con.close()
+    return get_all_queue_statuses(ids)
 
 
 @indexingRouter.post("/admin/datasets/{dataset_id}/cancel-index")

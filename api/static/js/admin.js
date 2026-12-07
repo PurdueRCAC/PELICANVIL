@@ -125,8 +125,33 @@ async function displayDataset(toggle){
                 refreshIndexStatus(datasetCard, dataset.id)
             })
             cardWrapper.appendChild(datasetCard)
-            refreshIndexStatus(datasetCard, dataset.id)
         })
+
+        const allStatusResult = await fetchAllIndexStatuses()
+        if (allStatusResult.ok) {
+            const statusMap = allStatusResult.data
+            cardWrapper.querySelectorAll(".card:not(#add-card)").forEach(card => {
+                const did = parseInt(card.id)
+                const status = statusMap[did]
+                if (status) {
+                    renderIndexBadge(card, status)
+                    if (INDEX_POLLING_STATUSES.includes(status.status)) {
+                        card._indexPollHandle = setInterval(async () => {
+                            const polled = await fetchIndexStatus(did)
+                            if (!polled.ok) return
+                            renderIndexBadge(card, polled.data)
+                            if (!INDEX_POLLING_STATUSES.includes(polled.data.status)) {
+                                stopIndexPolling(card)
+                            }
+                        }, INDEX_STATUS_POLL_INTERVAL_MS)
+                        activeIndexPollHandles.push(card._indexPollHandle)
+                    }
+                } else {
+                    renderIndexBadge(card, { status: "never_indexed" })
+                }
+            })
+        }
+
         const addDatasetCard = datasetWrapper.querySelector("#add-card")
         addDatasetCard.addEventListener("click", () =>{
             addDataset()
@@ -896,6 +921,10 @@ const INDEX_STATUS_POLL_INTERVAL_MS = 3000
 
 async function fetchIndexStatus(datasetId){
     return adminRequest(`${window.ROOT_PATH}/admin/datasets/${datasetId}/index-status`)
+}
+
+async function fetchAllIndexStatuses(){
+    return adminRequest(`${window.ROOT_PATH}/admin/index-status/all`)
 }
 
 async function triggerReindex(datasetId){

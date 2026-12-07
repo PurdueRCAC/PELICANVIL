@@ -468,3 +468,56 @@ def get_queue_status(dataset_id: int) -> dict:
         return result
 
     return {"status": "never_indexed"}
+
+
+def get_all_queue_statuses(dataset_ids: list[int]) -> dict[int, dict]:
+    """Batch version of get_queue_status — reads state and DB once."""
+    state = _read_state()
+
+    staged_counts = {}
+    try:
+        con = sqlite3.connect(DB_PATH)
+        try:
+            cur = con.cursor()
+            cur.execute("SELECT dataset_id, COUNT(*) FROM dataset_folder_sizes_staging GROUP BY dataset_id")
+            staged_counts = {row[0]: row[1] for row in cur.fetchall()}
+        finally:
+            con.close()
+    except Exception:
+        pass
+
+    queued_ids = {e["dataset_id"]: e for e in state["queue"]}
+    results = {}
+
+    for did in dataset_ids:
+        if state["current"] is not None and state["current"]["dataset_id"] == did:
+            entry = state["current"]
+            results[did] = {
+                "status": "in_progress",
+                "folders_done": entry.get("folders_done", 0),
+                "started_at": entry.get("started_at"),
+                "staged_count": staged_counts.get(did, 0),
+            }
+        elif did in queued_ids:
+            entry = queued_ids[did]
+            results[did] = {
+                "status": "queued",
+                "requested_at": entry.get("requested_at"),
+                "staged_count": staged_counts.get(did, 0),
+            }
+        elif str(did) in state["history"]:
+            entry = state["history"][str(did)]
+            result = {
+                "status": entry["status"],
+                "finished_at": entry.get("finished_at"),
+                "error_message": entry.get("error_message"),
+                "error_category": entry.get("error_category"),
+                "folders_done": entry.get("folders_done"),
+            }
+            if entry["status"] == "complete" and isinstance(entry.get("folders_done"), int):
+                result["staged_count"] = entry["folders_done"]
+            results[did] = result
+        else:
+            results[did] = {"status": "never_indexed"}
+
+    return results
