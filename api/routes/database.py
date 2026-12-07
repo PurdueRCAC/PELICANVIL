@@ -37,7 +37,7 @@ class CategoryCreate(BaseModel):
     description: str
 
 @dbRouter.post("/admin/add-dataset")
-async def addDataset(dataset: DatasetCreate):
+def addDataset(dataset: DatasetCreate):
     if not is_authorized(USER):
         raise HTTPException(status_code=403, detail="Not Authorized")
     con = sqlite3.connect(DB_PATH)
@@ -78,7 +78,7 @@ async def addDataset(dataset: DatasetCreate):
     return {"status": "success", "name": dataset.name}
 
 @dbRouter.post("/admin/remove-dataset")
-async def removeDataset(dataset_id: int):
+def removeDataset(dataset_id: int):
     if not is_authorized(USER):
         raise HTTPException(status_code=403, detail="Not Authorized")
     con = sqlite3.connect(DB_PATH)
@@ -98,7 +98,7 @@ async def removeDataset(dataset_id: int):
     return {"status": "success"}
 
 @dbRouter.post("/admin/modify-dataset")
-async def modifyDataset(dataset_id: int, dataset: DatasetCreate):
+def modifyDataset(dataset_id: int, dataset: DatasetCreate):
     if not is_authorized(USER):
         raise HTTPException(status_code=403, detail="Not Authorized")
     con = sqlite3.connect(DB_PATH)
@@ -132,7 +132,7 @@ async def modifyDataset(dataset_id: int, dataset: DatasetCreate):
     return {"status": "success", "name": dataset.name}
 
 @dbRouter.post("/admin/add-category")
-async def addCategory(category: CategoryCreate):
+def addCategory(category: CategoryCreate):
     if not is_authorized(USER):
         raise HTTPException(status_code=403, detail="Not Authorized")
     con = sqlite3.connect(DB_PATH)
@@ -161,7 +161,7 @@ async def addCategory(category: CategoryCreate):
     return {"status": "success", "name": category.name}
 
 @dbRouter.post("/admin/remove-category")
-async def removeCategory(category_url: str):
+def removeCategory(category_url: str):
     if not is_authorized(USER):
         raise HTTPException(status_code=403, detail="Not Authorized")
     con = sqlite3.connect(DB_PATH)
@@ -182,7 +182,7 @@ async def removeCategory(category_url: str):
 
 
 @dbRouter.post("/admin/modify-category")
-async def modifyCategory(category_url: str, category: CategoryCreate):
+def modifyCategory(category_url: str, category: CategoryCreate):
     if not is_authorized(USER):
         raise HTTPException(status_code=403, detail="Not Authorized")
     con = sqlite3.connect(DB_PATH)
@@ -254,7 +254,7 @@ async def uploadCategoryIcon(category_url: str, request: Request):
 
 
 @dbRouter.post("/admin/add-user")
-async def addUser(user: str):
+def addUser(user: str):
     if not is_authorized(USER):
         raise HTTPException(status_code=403, detail="Not Authorized")
     cleaned = user.strip()
@@ -278,7 +278,7 @@ async def addUser(user: str):
     return {"status": "success", "name": cleaned}
 
 @dbRouter.post("/admin/remove-user")
-async def removeUser(user: str):
+def removeUser(user: str):
     if not is_authorized(USER):
         raise HTTPException(status_code=403, detail="Not Authorized")
     con = sqlite3.connect(DB_PATH)
@@ -298,7 +298,7 @@ async def removeUser(user: str):
     return {"status": "success"}
 
 @dbRouter.get("/admin/retrieve-users")
-async def fetchUsers():
+def fetchUsers():
     if not is_authorized(USER):
         raise HTTPException(status_code=403, detail="Not Authorized")
     result = []
