@@ -26,8 +26,8 @@
 # #SBATCH --mem=4G
 #SBATCH --time=96:00:00
 #SBATCH --account=cda090008
-#SBATCH --output=/anvil/projects/x-cda090008/anvil_reu26_pj4/pelican-ui-shared/indexing_worker_%j.log
-#SBATCH --error=/anvil/projects/x-cda090008/anvil_reu26_pj4/pelican-ui-shared/indexing_worker_%j.err
+#SBATCH --output=/anvil/datasets/pelicanvil/indexing_worker_%j.log
+#SBATCH --error=/anvil/datasets/pelicanvil/indexing_worker_%j.err
 
 set -euo pipefail
 
@@ -38,7 +38,9 @@ set -euo pipefail
 # APP_DIR="$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )/.." &> /dev/null && pwd )"
 APP_DIR="$HOME/ondemand/dev/pelicanvil"
 
-CONTAINER_IMAGE="/anvil/projects/x-cda090008/anvil_reu26_pj4/pelican-ui-shared/indexing_worker.sif"
+# Shared data directory — must match the directory of DB_PATH in api/core/config.py.
+DATA_DIR="/anvil/datasets/pelicanvil"
+CONTAINER_IMAGE="$DATA_DIR/indexing_worker.sif"
 
 # RESUBMIT_EXIT_CODE (indexing_worker.py) — the one exit code from the
 # container run this script must inspect and handle itself, so it can't be
@@ -52,7 +54,7 @@ set +e
 # (api/core/config.py's DB_PATH etc.) are absolute and shared with the
 # non-containerized web app, so a path mismatch between host and container
 # would have this job reading/writing a different location than intended.
-apptainer exec --bind "$APP_DIR":"$APP_DIR" --pwd "$APP_DIR" "$CONTAINER_IMAGE" \
+apptainer exec --bind "$APP_DIR":"$APP_DIR" --bind "$DATA_DIR":"$DATA_DIR" --pwd "$APP_DIR" "$CONTAINER_IMAGE" \
     python scripts/indexing_worker.py
 exit_code=$?
 set -e

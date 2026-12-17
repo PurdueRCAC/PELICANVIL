@@ -1,5 +1,5 @@
 import sqlite3
-DB_PATH = "/anvil/scratch/x-bturner/pelican.db"
+DB_PATH = "/anvil/datasets/pelicanvil/pelican.db"
 con = sqlite3.connect(DB_PATH)
 
 cur = con.cursor()

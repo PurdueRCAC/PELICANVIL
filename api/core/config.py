@@ -1,6 +1,6 @@
 import os
 
-DB_PATH = "/anvil/projects/x-cda090008/anvil_reu26_pj4/pelican-ui-shared/pelican.db"
+DB_PATH = "/anvil/datasets/pelicanvil/pelican.db"
 #DB_PATH = "/anvil/scratch/x-bturner/pelican.db"
 
 # Per-user local downloads history — deliberately separate from DB_PATH above.

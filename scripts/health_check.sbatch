@@ -26,7 +26,7 @@
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=512M
 #SBATCH --time=02:00:00
-#SBATCH --output=/anvil/projects/x-cda090008/anvil_reu26_pj4/pelican-ui-shared/health_check_%j.log
+#SBATCH --output=/anvil/datasets/pelicanvil/health_check_%j.log
 
 set -euo pipefail
 

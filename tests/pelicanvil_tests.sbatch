@@ -156,7 +156,7 @@ fi
 # avoid a partially-written file being read mid-write — cp to a temp
 # file + mv is atomic on the same filesystem.
 if [ "$DEPTH" = "standard" ] && [ -d "$RUN_DIR" ] && [ -f "$RUN_DIR/results.json" ]; then
-    HEALTH_DIR="/anvil/projects/x-cda090008/anvil_reu26_pj4/pelican-ui-shared"
+    HEALTH_DIR="/anvil/datasets/pelicanvil"
     HEALTH_TMP="$HEALTH_DIR/.health_status.json.tmp"
     HEALTH_DEST="$HEALTH_DIR/health_status.json"
     cp "$RUN_DIR/results.json" "$HEALTH_TMP" 2>/dev/null && mv "$HEALTH_TMP" "$HEALTH_DEST" 2>/dev/null \
